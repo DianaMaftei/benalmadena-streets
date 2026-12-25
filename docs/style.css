@@ -33,6 +33,31 @@ nav button { flex-direction: column; gap: 0; border: 0; padding: 6px 2px; font-s
 nav button span { font-size: 22px; }
 button[aria-pressed="true"] { background: #d6efec; outline: 2px solid #0f6e6a; outline-offset: -2px; }
 
+#colours {
+  position: fixed; z-index: 1000; left: 50%; transform: translateX(-50%); bottom: calc(112px + env(safe-area-inset-bottom));
+  display: none; gap: 2px; background: #fff; border-radius: 999px; padding: 4px; box-shadow: 0 1px 6px #0003;
+}
+body[data-mode="draw"] #colours { display: flex; }
+body[data-mode="draw"] #side { bottom: calc(176px + env(safe-area-inset-bottom)); }
+#colours button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; outline: 0; }
+#colours button::before { content: ""; width: 28px; height: 28px; border-radius: 50%; background: var(--swatch); }
+#colours button[aria-pressed="true"]::before { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #17211f; }
+
+#colours #wheelBtn::before { background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red); border: 0; }
+#colours #wheelBtn::after { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--swatch); }
+#colours #wheelBtn { position: relative; }
+#wheel {
+  position: relative; width: min(240px, 70vw); aspect-ratio: 1; margin: 8px auto 16px; border-radius: 50%; touch-action: none;
+  background: radial-gradient(closest-side, #fff, transparent), conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
+}
+#wheelShade { position: absolute; inset: 0; border-radius: 50%; background: #000; }
+#wheelDot { position: absolute; width: 22px; height: 22px; margin: -11px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #0009; }
+#brightness { width: 100%; }
+#preview { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #c5d1cf; }
+
+.viewer nav, .viewer #undoBtn, .viewer #backupBtn, .viewer #savePin, .viewer #deletePin, .viewer #pinDialog label.btn { display: none; }
+.viewer #side { bottom: calc(32px + env(safe-area-inset-bottom)); }
+
 #toast {
   position: fixed; z-index: 1001; left: 50%; transform: translateX(-50%); top: calc(68px + env(safe-area-inset-top));
   width: max-content; max-width: 90vw; background: #17211fe6; color: #fff;

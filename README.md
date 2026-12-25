@@ -4,7 +4,9 @@ A phone web app for highlighting the streets you have seen, with notes and photo
 
 - `docs/` is the whole website. Put it on any static host with HTTPS (GitHub Pages, Netlify).
 - On the phone, open the site in Chrome, then menu > Add to Home screen.
-- Highlights, notes and photos are stored only on the device. Use **Backup** to save or open a copy.
+- Without a share link, highlights, notes and photos stay on the device (**Share** saves or opens a backup file).
+- With a secret link (`#edit=...` or `#view=...`) the map is shared through Supabase; `supabase/schema.sql`
+  sets up the database. Never commit a link.
 
 ## Working on it
 

@@ -1,7 +1,7 @@
 /* Keeps the app itself usable with a poor signal: newest from the network, else the saved copy.
    Map tiles are left to the browser's normal cache (OpenStreetMap's tile usage policy). */
-const CACHE = 'streets-seen-v1';
-const FILES = ['./', 'index.html', 'style.css', 'streets.js', 'app.js', 'streets.json', 'manifest.webmanifest',
+const CACHE = 'streets-seen-v2';
+const FILES = ['./', 'index.html', 'style.css', 'streets.js', 'sync.js', 'app.js', 'streets.json', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 

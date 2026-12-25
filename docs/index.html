@@ -16,7 +16,7 @@
 
   <header>
     <div id="stats">Loading streets…</div>
-    <button id="backupBtn" type="button">Backup</button>
+    <button id="backupBtn" type="button">Share</button>
   </header>
 
   <div id="toast" role="status" hidden></div>
@@ -24,6 +24,10 @@
   <div id="side">
     <button id="locateBtn" type="button" aria-pressed="false" title="Show where I am">◎</button>
     <button id="undoBtn" type="button" title="Undo" disabled>↶</button>
+  </div>
+
+  <div id="colours" role="group" aria-label="Highlight colour">
+    <button id="wheelBtn" type="button" title="Any colour" aria-label="Any colour"></button>
   </div>
 
   <nav>
@@ -56,10 +60,28 @@
     </form>
   </dialog>
 
+  <dialog id="colourDialog">
+    <form method="dialog">
+      <h2>Pick a colour</h2>
+      <div id="wheel"><div id="wheelShade"></div><div id="wheelDot"></div></div>
+      <label>Brightness <input id="brightness" type="range" min="20" max="100" value="100"></label>
+      <div class="row">
+        <span id="preview"></span>
+        <span class="grow"></span>
+        <button value="cancel">Cancel</button>
+        <button id="useColour" type="button" class="primary">Use this colour</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="backupDialog">
     <form method="dialog">
-      <h2>Backup and sharing</h2>
-      <p>Your highlights, notes and photos are stored only on this device. Save a backup file now and then, for example to Google Drive. Anyone who opens that file here sees your map.</p>
+      <h2>Sharing and backup</h2>
+      <div id="shareRow" class="row" hidden>
+        <button id="shareView" type="button" class="primary">Send view link</button>
+        <button id="shareEdit" type="button">Send edit link</button>
+      </div>
+      <p id="shareInfo">Your highlights, notes and photos are stored only on this device. Save a backup file now and then, for example to Google Drive. Anyone who opens that file here sees your map.</p>
       <div class="row">
         <button id="exportBtn" type="button" class="primary">Save backup file</button>
         <label class="btn">Open backup file<input id="importInput" type="file" accept=".json,application/json" hidden></label>
@@ -71,6 +93,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="streets.js"></script>
+  <script src="sync.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
