@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Streets I've Seen · Benalmádena</title>
+  <meta name="theme-color" content="#0f6e6a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <header>
+    <div id="stats">Loading streets…</div>
+    <button id="backupBtn" type="button">Backup</button>
+  </header>
+
+  <div id="toast" role="status" hidden></div>
+
+  <div id="side">
+    <button id="locateBtn" type="button" aria-pressed="false" title="Show where I am">◎</button>
+    <button id="undoBtn" type="button" title="Undo" disabled>↶</button>
+  </div>
+
+  <nav>
+    <button type="button" data-mode="move" aria-pressed="true"><span>✋</span>Move</button>
+    <button type="button" data-mode="draw" aria-pressed="false" disabled><span>🖍️</span>Highlight</button>
+    <button type="button" data-mode="erase" aria-pressed="false" disabled><span>🧽</span>Erase</button>
+    <button type="button" data-mode="pin" aria-pressed="false"><span>📍</span>Add note</button>
+  </nav>
+
+  <dialog id="pinDialog">
+    <form method="dialog">
+      <h2>Note</h2>
+      <div id="rating" role="group" aria-label="How do I like it?">
+        <button type="button" data-rating="like">👍 Like</button>
+        <button type="button" data-rating="maybe">🤔 Maybe</button>
+        <button type="button" data-rating="no">👎 No</button>
+      </div>
+      <textarea id="noteText" rows="4" placeholder="Noise, parking, sea view, slope, for-sale signs…"></textarea>
+      <div id="photos"></div>
+      <div class="row">
+        <label class="btn">📷 Take photo<input id="cameraInput" type="file" accept="image/*" capture="environment" hidden></label>
+        <label class="btn">🖼️ From gallery<input id="galleryInput" type="file" accept="image/*" multiple hidden></label>
+      </div>
+      <div class="row">
+        <button id="deletePin" type="button" class="danger">Delete</button>
+        <span class="grow"></span>
+        <button value="cancel">Cancel</button>
+        <button id="savePin" type="button" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="backupDialog">
+    <form method="dialog">
+      <h2>Backup and sharing</h2>
+      <p>Your highlights, notes and photos are stored only on this device. Save a backup file now and then, for example to Google Drive. Anyone who opens that file here sees your map.</p>
+      <div class="row">
+        <button id="exportBtn" type="button" class="primary">Save backup file</button>
+        <label class="btn">Open backup file<input id="importInput" type="file" accept=".json,application/json" hidden></label>
+      </div>
+      <div class="row"><span class="grow"></span><button value="cancel">Close</button></div>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="streets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
